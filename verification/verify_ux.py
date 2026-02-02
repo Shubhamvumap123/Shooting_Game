@@ -1,45 +1,41 @@
+from playwright.sync_api import sync_playwright, expect
+import time
 
-from playwright.sync_api import sync_playwright
+def run(playwright):
+    browser = playwright.chromium.launch(headless=True)
+    context = browser.new_context()
+    page = context.new_page()
 
-def verify_ux(page):
-    page.goto('http://localhost:3000')
-
-    # Wait for the guide modal
-    page.wait_for_selector('div[role="dialog"]')
-
-    # Take screenshot of the initial modal
-    page.screenshot(path='verification/1_guide_modal.png')
-
-    # Check for aria attributes on the modal
-    modal = page.locator('div[role="dialog"]')
-    print('Modal role:', modal.get_attribute('role'))
-    print('Modal aria-modal:', modal.get_attribute('aria-modal'))
-    print('Modal aria-labelledby:', modal.get_attribute('aria-labelledby'))
-
-    # Check button contrast/class
-    button = page.get_by_text('Start Game')
-    print('Button class:', button.get_attribute('class'))
-
-    # Click start
-    button.click()
-
-    # Wait for game canvas
-    page.wait_for_selector('canvas[role="img"]')
-
-    # Check canvas attributes
-    canvas = page.locator('canvas')
-    print('Canvas role:', canvas.get_attribute('role'))
-    print('Canvas aria-label:', canvas.get_attribute('aria-label'))
-
-    # Screenshot game area
-    page.screenshot(path='verification/2_game_active.png')
-
-with sync_playwright() as p:
-    browser = p.chromium.launch()
-    page = browser.new_page()
+    # Go to app
+    print("Navigating to app...")
     try:
-        verify_ux(page)
+        page.goto("http://localhost:3000", timeout=60000)
     except Exception as e:
-        print(f'Error: {e}')
-    finally:
+        print(f"Error navigating: {e}")
         browser.close()
+        return
+
+    # Wait for the modal to be visible
+    print("Waiting for Mission Brief...")
+    expect(page.get_by_text("Mission Brief")).to_be_visible()
+
+    # Take screenshot of the modal to verify Key styling
+    print("Taking screenshot of modal...")
+    page.screenshot(path="verification/1_guide_modal.png")
+
+    # Click start to dismiss modal and verify game active
+    print("Clicking ENGAGE...")
+    page.get_by_role("button", name="ENGAGE").click()
+
+    # Wait for canvas (game started) - though it's always there, maybe check modal gone
+    expect(page.get_by_text("Mission Brief")).not_to_be_visible()
+
+    # Take screenshot of game
+    print("Taking screenshot of game...")
+    page.screenshot(path="verification/2_game_active.png")
+
+    browser.close()
+    print("Done.")
+
+with sync_playwright() as playwright:
+    run(playwright)
