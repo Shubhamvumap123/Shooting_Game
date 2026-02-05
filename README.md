@@ -1,64 +1,88 @@
-# Shooter Game
+# Space Shooter Mission
 
-A shooting game where you control a gun to eliminate enemy targets by shooting bullets. Hit the numbered boxes to reduce their health and clear the level.
+**Engage in a high-stakes space combat mission.**
+Control your advanced starfighter, navigate through the cosmos, and eliminate all enemy targets to secure the sector.
 
-## Demo
+![Gameplay Action](docs/images/gameplay.gif)
+
+## 🚀 Mission Brief
+
+You are deployed to a hostile sector. Your objective is simple: **Neutralize all targets.**
 
 **Play Now:** [https://shooting-game-lyart.vercel.app/](https://shooting-game-lyart.vercel.app/)
 
-## Tech Stack
+## 🎮 Controls
 
-- **Client:** React, Javascript, Tailwind CSS
-- **Deployment:** Vercel
+Master your ship's controls to survive.
 
-## Features
+| Action | Key(s) |
+| :--- | :--- |
+| **Move** | `WASD` or `Arrow Keys` |
+| **Rotate** | `Q` (Left) / `E` (Right) |
+| **Fire** | `Space` or `Enter` |
 
-- **Movement:** Move the gun using **Arrow keys** or **WASD**.
-- **Shooting:** Press **Enter** or **Space** to fire bullets.
-- **Mechanics:** Bullets reduce the target's health. When health reaches zero, the target disappears. Kill all targets to win!
+![Mission Brief](docs/images/mission_brief.png)
 
-## Build Locally
+## ✨ Features
 
-To run this project locally, you need [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/) installed.
+- **Dynamic Combat:** Fluid movement and rotation mechanics.
+- **Power-ups:** Collect drops to upgrade your weapon systems (Triple Shot, Machine Gun).
+- **Visual Effects:** Immersive particle systems for stars, explosions, and thrusters.
+- **Responsive Design:** auto-scaling canvas for different screen sizes.
 
-1. **Clone the repository** (if you haven't already).
+## 🛠️ Built With
+
+- **React:** Component-based UI and state management.
+- **HTML5 Canvas:** High-performance 2D rendering.
+- **Tailwind CSS:** Modern, utility-first styling.
+- **Playwright:** End-to-end testing and verification.
+
+## 💻 Local Development
+
+Follow these steps to run the mission simulation locally.
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v16+)
+- [pnpm](https://pnpm.io/)
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Shubhamvumap123/shooting-game.git
+   cd shooting-game
+   ```
+
 2. **Install dependencies:**
    ```bash
    pnpm install
    ```
-3. **Run the development server:**
+
+3. **Launch the simulation:**
    ```bash
    pnpm start
    ```
-4. **Build for production:**
-   ```bash
-   pnpm build
-   ```
+   Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-## Testing
+### Testing
 
-This project uses [Playwright](https://playwright.dev/) for end-to-end integration testing.
-
-To run the tests:
+Run the end-to-end test suite to verify system integrity.
 
 ```bash
 pnpm test:e2e
 ```
 
-## Screenshots
+## 📸 Gallery
 
-**Landing Page**
+**Tactical View (Gameplay)**
 
-![Landing Page](https://user-images.githubusercontent.com/94427228/211980834-c7f2ca8c-125d-4798-ad89-cb40fc1f7513.png)
+![Gameplay Screenshot](docs/images/gameplay.png)
 
-**Gameplay**
+## 👨‍💻 Author
 
-![Gameplay](https://user-images.githubusercontent.com/94427228/211980901-92077e4b-99b9-4d62-8f55-3905127f72ca.png)
+- **Shubham V. Umap** - [@Shubhamvumap123](https://github.com/Shubhamvumap123)
 
-## Owner
+---
 
-- [@Shubham V. Umap](https://github.com/Shubhamvumap123)
-
-## Notes
-
-- If you experience visual jittering on some browsers, try refreshing the page.
+*Mission Status: Active. Good luck, pilot.*
