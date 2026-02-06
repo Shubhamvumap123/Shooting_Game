@@ -69,6 +69,6 @@ export default class Target {
 
   takeDamage(damage) {
     this.health -= damage;
-    console.log(this.health);
+    // Security: Do not expose internal state via console.log in production
   }
 }
