@@ -8,17 +8,17 @@ test.describe('Shooting Game', () => {
   });
 
   test('should load the game and show instructions', async ({ page }) => {
-    // Check for "How to Play" modal
-    await expect(page.getByText('How to Play')).toBeVisible({ timeout: 5000 });
-    await expect(page.getByRole('button', { name: 'Start Game' })).toBeVisible();
+    // Check for "Mission Brief" modal
+    await expect(page.getByText('Mission Brief')).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole('button', { name: 'ENGAGE' })).toBeVisible();
   });
 
   test('should start the game when clicking Start Game', async ({ page }) => {
     // Click Start Game
-    await page.getByRole('button', { name: 'Start Game' }).click();
+    await page.getByRole('button', { name: 'ENGAGE' }).click();
 
     // Modal should disappear
-    await expect(page.getByText('How to Play')).not.toBeVisible();
+    await expect(page.getByText('Mission Brief')).not.toBeVisible();
 
     // Canvas should be visible (drawing area)
     const canvas = page.locator('canvas');
@@ -26,7 +26,7 @@ test.describe('Shooting Game', () => {
   });
 
   test('should allow firing bullets', async ({ page }) => {
-    await page.getByRole('button', { name: 'Start Game' }).click();
+    await page.getByRole('button', { name: 'ENGAGE' }).click();
     
     // Simulate pressing Enter to fire
     await page.keyboard.press('Enter');
