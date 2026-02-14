@@ -63,6 +63,9 @@ function App() {
     ctx.shadowBlur = 8; // Increased glow
     ctx.shadowColor = "white";
 
+    // Performance optimization: Call Date.now() once per frame instead of per star
+    const now = Date.now();
+
     stars.current.forEach(star => {
       ctx.beginPath();
       // Set color with dynamic alpha
@@ -90,7 +93,7 @@ function App() {
       star.x -= star.speed;
       
       // Undeterministic Drift
-      star.y += Math.sin(Date.now() * star.driftSpeed) * star.driftAmplitude;
+      star.y += Math.sin(now * star.driftSpeed) * star.driftAmplitude;
 
       if (star.x < 0) {
         star.x = LOGICAL_WIDTH;
@@ -307,9 +310,10 @@ function App() {
 
 // Check for Bullet Collide
    function checkcolidewith(target){
-      return bullet.some((bull) => {
+      // Performance optimization: Use index from some() to avoid O(N) indexOf scan
+      return bullet.some((bull, index) => {
         if (collideWith(bull,target)===true) {
-          bullet.splice(bullet.indexOf(bull), 1);
+          bullet.splice(index, 1);
           return true;
         }
        return false
